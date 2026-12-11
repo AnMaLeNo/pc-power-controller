@@ -59,7 +59,7 @@ Le PC héberge plusieurs systèmes (Windows, Ubuntu, un Ubuntu dédié à un age
 
 ### 1. Configuration du Hardware (ESP8266)
 Le code source se trouve dans le dossier `esp8266/`. Le projet est configuré avec **PlatformIO**.
-- Copiez `config.ini.exemple` vers `config.ini` et ajoutez vos identifiants WiFi ainsi que l'IP de votre serveur MQTT.
+- Copiez `config.ini.exemple` vers `config.ini` et ajoutez vos identifiants WiFi ainsi que la ou les adresses IP du broker MQTT dans `MQTT_SERVERS`, séparées par des virgules (4 au plus), par exemple `'"192.168.1.100,192.168.1.101"'` pour un Raspberry joignable en Ethernet ou en WiFi. Le firmware les essaie dans l'ordre, revient d'abord à la dernière qui a fonctionné, et n'attend 5 s qu'après un tour complet en échec. L'ancienne clé `MQTT_SERVER` (une seule adresse) reste acceptée.
 - Compilez et téléversez le code C++ sur votre Wemos D1 Mini / ESP8266.
 
 ### 2. Prérequis : le broker MQTT partagé
